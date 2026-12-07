@@ -214,5 +214,8 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
-  }
+  },
+  {"id": "omar", "platform": "android", "profile": "Gym beginner, 22, Cairo, trains 3 times a week, never used a tracker.", "goal": "Sign up, build a first workout template and log one full workout.", "locale": "en-US", "geo": [30.0444, 31.2357], "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.0, "theme": "dark"}},
+  {"id": "salma", "platform": "android", "profile": "Experienced lifter, 29, Alexandria, impatient, uses large text, wants proof the app tracks PRs right.", "goal": "Log a heavy workout and check PRs and progress analytics are correct.", "locale": "en-GB", "geo": [31.2001, 29.9187], "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "dark"}},
+  {"id": "karim", "platform": "ios", "profile": "Office worker, 34, New Cairo, wants a coach and a gym near him, browses the shop.", "goal": "Find a Captain (coach) and a gym, then reserve a supplement in the shop.", "locale": "en-US", "geo": [30.03, 31.47], "device": {"simulator": "iPhone 16", "ios": 18, "text_size": "large", "theme": "dark"}}
 ]
