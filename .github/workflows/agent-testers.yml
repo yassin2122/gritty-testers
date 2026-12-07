@@ -135,15 +135,17 @@ jobs:
       apk_sha256: ${{ steps.built.outputs.apk_sha256 }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: App source (plain clone, actions/checkout fails on a broken submodule entry)
         id: app_source
         if: inputs.source_repo != ''
-        with:
-          repository: ${{ inputs.source_repo }}
-          ref: ${{ inputs.ref }}
-          token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          path: src
-          persist-credentials: false
+        env:
+          TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          REPO: ${{ inputs.source_repo }}
+          REF: ${{ inputs.ref }}
+        run: |
+          git clone --depth 1 ${REF:+--branch "$REF"} "https://x-access-token:${TOKEN}@github.com/${REPO}.git" src
+          git -C src remote set-url origin "https://github.com/${REPO}.git"
+          echo "commit=$(git -C src rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
@@ -197,14 +199,16 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: App source (plain clone, actions/checkout fails on a broken submodule entry)
         if: inputs.source_repo != ''
-        with:
-          repository: ${{ inputs.source_repo }}
-          ref: ${{ inputs.ref }}
-          token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
-          path: src
-          persist-credentials: false
+        env:
+          TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          REPO: ${{ inputs.source_repo }}
+          REF: ${{ inputs.ref }}
+        run: |
+          git clone --depth 1 ${REF:+--branch "$REF"} "https://x-access-token:${TOKEN}@github.com/${REPO}.git" src
+          git -C src remote set-url origin "https://github.com/${REPO}.git"
+          echo "commit=$(git -C src rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4   # Kotlin Multiplatform builds call Gradle from Xcode
