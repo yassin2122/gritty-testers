@@ -14,7 +14,8 @@ AI features are off in this build. Do not report missing AI as a bug.
 The backend is a live test database. All accounts on it are test accounts.
 
 ## Account
-Sign up with a NEW account: e-mail `success+<persona>-<4 random digits>@simulator.amazonses.com`,
+Sign up with a NEW account: e-mail `<persona><4 random digits>@example.com` (the app rejects
+addresses with two dots after the @, a known bug: do not report it again),
 password `GritTest!2026`. If sign-up needs e-mail confirmation and blocks you,
 report it as a blocker with screenshots, then explore every screen reachable without login.
 Never enter a real name, phone number, card or address. Use "Test <persona>".
